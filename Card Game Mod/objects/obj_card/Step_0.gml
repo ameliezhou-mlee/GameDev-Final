@@ -23,7 +23,7 @@ switch(global.state)
             }
 
 
-            //if we are dragging the card
+            //if players are dragging the card
             if(dragging)
             {
                 if(mouse_check_button(mb_left))

@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.9146032,
+  "duration":0.5500454,
   "exportDir":"",
   "name":"sd_win",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"sd_win.wav",
-  "volume":0.9,
+  "volume":1.0,
 }

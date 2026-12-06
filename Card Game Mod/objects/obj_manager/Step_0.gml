@@ -24,7 +24,7 @@ if(player_lives <= 0)
 
 
 
-//start of our state machine
+//start of the state machine
 switch (global.state)
 {
     //dealing state
@@ -81,7 +81,7 @@ switch (global.state)
         }
         else
         {
-            //once we have 6 cards, we're no longer dealing
+            //once both players have 6 cards, we're no longer dealing
             state_timer = 30;
             global.state = STATES.COMPUTER_PLACE;
         }
@@ -144,6 +144,7 @@ switch (global.state)
 	    //show the rolling dice
 	    computer_dice_frame = irandom(5);
 	    computer_dice_rolled = true;
+		audio_play_sound(sd_dice, 1, false);
 
 	    global.state = STATES.COMPUTER_REVEAL;
 
@@ -192,6 +193,7 @@ switch (global.state)
 	            //roll the dice
 	            player_dice_frame = irandom(5);
 	            player_dice_rolled = true;
+				audio_play_sound(sd_dice, 1, false);
 
 	            //find which column the dice selected
 	            var _column = 0;
@@ -283,7 +285,9 @@ switch (global.state)
 		        //player wins
 		        audio_play_sound(sd_win, 1, false);
 		        computer_lives -= 1;
+				audio_play_sound(sd_shoot, 1, false);
 				
+				//particles effect still in progress
 				var current_bullet = part_system_create(bullet_particle)
 				part_system_depth(current_bullet, -1000);
 				part_system_position(current_bullet, room_width/2, room_height);

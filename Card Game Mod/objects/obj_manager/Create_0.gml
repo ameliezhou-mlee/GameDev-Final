@@ -95,7 +95,12 @@ bullet_particle = part_bullet;
 smoke_particle = part_smoke;
 
 draw_set_font(fnt_1);  
-audio_play_sound(sd_bg, 1, true);
+
+
+if(!audio_is_playing(sd_bg))
+{
+    audio_play_sound(sd_bg, 1, true);
+}
 
 
 //create initial deck, looping for however many cards we can in our deck

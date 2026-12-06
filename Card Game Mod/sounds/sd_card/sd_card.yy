@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.5377778,
+  "duration":0.38312924,
   "exportDir":"",
   "name":"sd_card",
   "parent":{

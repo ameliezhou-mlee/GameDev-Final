@@ -8,3 +8,5 @@ function screenshake(_time,_magnitude,_fade)
 		shake_fade = _fade;
 	}
 }
+
+//this is a test to see if github works

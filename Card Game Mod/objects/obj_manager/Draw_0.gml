@@ -77,7 +77,7 @@ else
     draw_sprite(spr_dice, 0, computer_dice_x, computer_dice_y);
 }
 
-//draw player dice
+
 //draw player dice
 if(player_dice_rolled)
 {
