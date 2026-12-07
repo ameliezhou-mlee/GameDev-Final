@@ -397,15 +397,15 @@ switch (global.state)
 	        var _player_new_card = ds_list_find_value(deck, ds_list_size(deck) - 1);
 
 	        ds_list_delete(deck, ds_list_size(deck) - 1);
+			ds_list_add(player_hand, _player_new_card);
 
-	        player_board[_player_column + 3] = _player_new_card;
-
-	        _player_new_card.target_x = board_x_start + _player_column * board_x_offset;
-	        _player_new_card.target_y = player_board_y_start + board_y_offset;
+	        _player_new_card.target_x = hand_x_start + (ds_list_size(player_hand) -1) * hand_x_offset;
+	        _player_new_card.target_y = hand_y_player;
+			
 	        _player_new_card.face_up = true;
-	        _player_new_card.in_player_hand = false;
+	        _player_new_card.in_player_hand = true;
 	        _player_new_card.in_computer_hand = false;
-	        _player_new_card.target_depth = -(_player_column + 3);
+	        _player_new_card.target_depth = 0;
 
 	        audio_play_sound(sd_card, 1, false);
 	    }
