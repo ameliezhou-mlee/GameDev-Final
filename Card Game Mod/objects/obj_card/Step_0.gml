@@ -28,8 +28,8 @@ switch(global.state)
             {
                 if(mouse_check_button(mb_left))
                 {
-                    x = mouse_x;
-                    y = mouse_y;
+                    x = mouse_x - 40;
+                    y = mouse_y - 60;
 
                     target_x = x;
                     target_y = y;
