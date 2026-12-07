@@ -66,21 +66,14 @@ switch(global.state)
                         }
                     }
 
-
+					
+					
                     //if the card is close enough to an empty slot
                     if(_best_slot != -1
                     && _best_dist <= obj_manager.slot_snap_distance)
                     {
                         //add the card to the player's board
                         obj_manager.player_board[_best_slot] = id;
-
-                        //remove the card from the player's hand
-                        var _hand_index = ds_list_find_index(obj_manager.player_hand, id);
-
-                        if(_hand_index != -1)
-                        {
-                            ds_list_delete(obj_manager.player_hand, _hand_index);
-                        }
 
                         //set the card in the board's position
                         target_x = obj_manager.board_x_start
@@ -90,6 +83,14 @@ switch(global.state)
                             + floor(_best_slot / 3) * obj_manager.board_y_offset;
 
                         target_depth = -_best_slot;
+						
+						 //remove the card from the player's hand
+                        var _hand_index = ds_list_find_index(obj_manager.player_hand, id);
+
+                        if(_hand_index != -1)
+                        {
+                            ds_list_delete(obj_manager.player_hand, _hand_index);
+                        }
 
                         //let the card know it's no longer in the player's hand
                         in_player_hand = false;
@@ -98,6 +99,88 @@ switch(global.state)
                     }
                     else
                     {
+						//check all 3 bottom row positions
+						for(var _i = 0; _i < 3; _i++)
+						{
+							var _slot_x = obj_manager.board_x_start
+								+ _i * obj_manager.board_x_offset;
+								
+							var _slot_y = obj_manager.player_board_y_start
+								+ obj_manager.board_y_offset;
+								
+							var _dist = point_distance(x, y, _slot_x, _slot_y);
+							
+							if(_dist < _best_dist)
+							{
+								_best_dist = _dist;
+								_best_slot = _i;
+							}
+						}
+						
+						
+						//place the card in the selected column
+						if(_best_slot != -1 
+						&& _best_dist <= obj_manager.slot_snap_distance)
+						{
+							var _top_card = obj_manager.player_board[_best_slot];
+							var _bottom_card = obj_manager.player_board[_best_slot + 3];
+							
+							if(_top_card != noone && _bottom_card != noone)
+							{
+								_top_card.target_x = room_width * 0.8;
+								_top_card.target_y = room_height * 0.45
+									- ds_list_size(obj_manager.discard) * 2;
+									
+								ds_list_add(obj_manager.discard, _top_card);
+								_top_card.target_depth = -ds_list_size(obj_manager.discard);
+								
+								obj_manager.player_board[_best_slot] = noone;
+							}
+						
+							//move the bottom card to the top if one exists
+							if(_bottom_card != noone)
+							{
+								obj_manager.player_board[_best_slot] = _bottom_card;
+								obj_manager.player_board[_best_slot + 3] = noone;
+							
+								_bottom_card.target_x = obj_manager.board_x_start
+									+ _best_slot * obj_manager.board_x_offset;
+								
+								_bottom_card.target_y = obj_manager.player_board_y_start;
+							
+								_bottom_card.target_depth = -_best_slot;
+							}
+							
+							//place the new card in the bottom row
+							obj_manager.player_board[_best_slot + 3] = id;
+						
+							target_x = obj_manager.board_x_start
+	                            + _best_slot * obj_manager.board_x_offset;
+
+	                        target_y = obj_manager.player_board_y_start
+	                            + obj_manager.board_y_offset;
+
+	                        target_depth = -(_best_slot + 3);
+						
+							 //remove the card from the player's hand
+	                        var _hand_index = ds_list_find_index(obj_manager.player_hand, id);
+
+	                        if(_hand_index != -1)
+	                        {
+	                            ds_list_delete(obj_manager.player_hand, _hand_index);
+	                        }
+
+	                        //let the card know it's no longer in the player's hand
+	                        in_player_hand = false;
+
+	                        audio_play_sound(sd_card, 1, false);
+							
+						}
+					}
+					
+					//return the card to the hand if it wasn't placed
+					if(_best_slot == -1 || _best_dist > obj_manager.slot_snap_distance)
+					{
                         //move the card back to the player's hand
                         var _hand_index = ds_list_find_index(obj_manager.player_hand, id);
 
@@ -117,11 +200,10 @@ switch(global.state)
                     obj_manager.dragging_card = noone;
                 }
             }
-        }
-
+		}
     break;
 }
-
+	
 
 //move the card toward its target position
 if(!dragging)

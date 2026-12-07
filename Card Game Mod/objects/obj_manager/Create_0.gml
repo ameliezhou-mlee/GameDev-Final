@@ -32,6 +32,7 @@ num_cards = 24;
 
 //prep for state machine + temp vars
 dealing = true;
+initial_placement = true;
 
 //these lists will hold our cards at each possible state
 deck = ds_list_create();

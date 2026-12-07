@@ -134,6 +134,7 @@ switch (global.state)
         if(ds_list_size(player_hand) == 0)
         {
 			//_player_card.face_up = false;
+			initial_placement = false;
             global.state = STATES.COMPUTER_ROLL;
         }
 
@@ -439,7 +440,7 @@ switch (global.state)
 
 	    //wait for the cards to move before the next turn
 	    state_timer = 30;
-	    global.state = STATES.COMPUTER_ROLL;
+	    global.state = STATES.CHOOSE;
 
 	break;
 
