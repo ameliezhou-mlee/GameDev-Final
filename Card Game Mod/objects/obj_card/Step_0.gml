@@ -6,7 +6,7 @@ switch(global.state)
         //if the card is in the player's hand and is face up
         if(in_player_hand && face_up)
         {
-            //if the mouse is over the card and we press the left button
+            //if the mouse is over the card and press the left button
             if(position_meeting(mouse_x, mouse_y, id)
             && mouse_check_button_pressed(mb_left)
             && obj_manager.dragging_card == noone)

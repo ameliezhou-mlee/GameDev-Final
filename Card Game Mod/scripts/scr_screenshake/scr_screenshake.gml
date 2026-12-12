@@ -1,4 +1,4 @@
-function screenshake(_time,_magnitude,_fade)
+function screenshake(_time, _magnitude, _fade)
 {
 	with(obj_screenshake)
 	{
@@ -8,5 +8,3 @@ function screenshake(_time,_magnitude,_fade)
 		shake_fade = _fade;
 	}
 }
-
-//this is a test to see if github works

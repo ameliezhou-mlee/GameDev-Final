@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sd_win",
   "parent":{
-    "name":"Card Game Mod",
-    "path":"Card Game Mod.yyp",
+    "name":"Sound",
+    "path":"folders/Sound.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

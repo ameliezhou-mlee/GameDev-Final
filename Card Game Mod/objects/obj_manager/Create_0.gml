@@ -94,6 +94,7 @@ player_dice_rolled = false;
 
 bullet_particle = part_bullet;
 smoke_particle = part_smoke;
+blood_particle = part_blood;
 
 draw_set_font(fnt_1);  
 

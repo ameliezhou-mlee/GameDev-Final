@@ -7,19 +7,15 @@ if(state_timer > 0)
 if(computer_lives <= 0)
 {
 	draw_text(room_width/2, room_height/2, "You WIN!!!");
-	room_restart();
+	room_goto(rm_end);
+	//room_restart();
 }
 
 if(player_lives <= 0)
 {
 	draw_text(room_width/2, room_height/2, "You lose...");
-	//state_timer = 60;
-	
-	//if(state_timer <= 0)
-	//{
-	room_restart();
-	// RESTART THE MUSIC
-	//}
+	room_goto(rm_end);
+	//room_restart();
 }
 
 
@@ -307,6 +303,13 @@ switch (global.state)
 		        //computer wins
 		        audio_play_sound(sd_lose, 1, false);
 		        player_lives -= 1;
+				
+				var current_blood = part_system_create(blood_particle)
+				part_system_depth(current_blood, -1000);
+				part_system_position(current_blood, room_width/2, room_height);
+
+				screenshake(5,3,2);
+				layer_set_visible("Shake_Effect",1);
 
 		        show_debug_message("Computer wins!");
 		    }
