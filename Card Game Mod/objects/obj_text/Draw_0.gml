@@ -1,41 +1,44 @@
 if(room == rm_start)
 {
-draw_set_font(fnt_2);  
+	draw_set_font(fnt_2);  
 
-draw_set_color(c_white);
-draw_set_alpha(1);
-depth = -1000;
+	draw_set_color(c_white);
+	draw_set_alpha(1);
+	depth = -1000;
 
 
-draw_text(200, 325, "Shell Scramble");
-draw_text(315, 565, "START");
-draw_text(315, 695, "RULES");
+	draw_text(200, 325, "Shell Scramble");
+	draw_text(315, 565, "START");
+	draw_text(315, 695, "RULES");
 }
 
 
 if(room == rm_rule)
 {
-draw_set_font(fnt_2);  
 
-draw_set_color(c_white);
-draw_set_alpha(1);
-depth = -1000;
+	draw_set_font(fnt_2);
 
 
-draw_text(315, 325, "RULES");
-draw_text(315, 565, "START");
+	draw_set_color(c_white);
+	draw_set_alpha(1);
+	depth = -1000;
+
+
+	draw_text(315, 325, "RULES");
+	draw_text(315, 565, "START");
+
 }
 
 
 if(room == rm_end)
 {
-draw_set_font(fnt_2);  
+	draw_set_font(fnt_2);  
 
-draw_set_color(c_white);
-draw_set_alpha(1);
-depth = -1000;
+	draw_set_color(c_white);
+	draw_set_alpha(1);
+	depth = -1000;
 
 
-draw_text(room_width/2 - 50, 325, "End");
-draw_text(275, 565, "RESTART");
+	draw_text(room_width/2 - 50, 425, "End");
+	draw_text(275, 565, "RESTART");
 }

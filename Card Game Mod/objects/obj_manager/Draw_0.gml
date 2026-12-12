@@ -1,4 +1,5 @@
 draw_set_font(fnt_1);  
+depth = 13;
 
 //draw the computer's six shooter
 draw_set_color(c_white);
