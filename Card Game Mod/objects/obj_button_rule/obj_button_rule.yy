@@ -1,12 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"obj_endtext",
+  "%Name":"obj_button_rule",
   "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_endtext",
+  "name":"obj_button_rule",
   "overriddenProperties":[],
   "parent":{
     "name":"Object",
@@ -30,7 +29,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_button_rule",
+    "path":"sprites/spr_button_rule/spr_button_rule.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
