@@ -9,6 +9,7 @@ switch(global.state)
 			
 			 if(position_meeting(mouse_x, mouse_y, id))
 			 {
+				
 				target_y = obj_manager.hand_y_player - 15;
 			 }else
 			 {

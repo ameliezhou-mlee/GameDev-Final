@@ -96,8 +96,10 @@ bullet_particle = part_bullet;
 smoke_particle = part_smoke;
 blood_particle = part_blood;
 
-draw_set_font(fnt_1);  
+global.player_won = false;
 
+draw_set_font(fnt_1);  
+audio_stop_sound(sd_rule);
 
 if(!audio_is_playing(sd_bg))
 {

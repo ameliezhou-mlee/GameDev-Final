@@ -89,7 +89,13 @@ if(room == rm_end)
 	draw_set_alpha(1);
 	depth = -1000;
 
-
-	draw_text(room_width/2 - 50, 425, "End");
+	if(global.player_won)
+	{
+		draw_text(250, 425, "YOU WIN!!!");
+	}else
+	{
+		draw_text(250, 425, "You lose...");
+	}
+	
 	draw_text(275, 565, "RESTART");
 }
