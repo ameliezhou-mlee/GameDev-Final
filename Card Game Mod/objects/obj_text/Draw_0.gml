@@ -13,7 +13,7 @@ if(room == rm_start)
 }
 
 
-if(room == rm_rule)
+if(room == rm_rule1)
 {
 
 	draw_set_font(fnt_2);
@@ -24,8 +24,59 @@ if(room == rm_rule)
 	depth = -1000;
 
 
-	draw_text(315, 325, "RULES");
-	draw_text(315, 565, "START");
+	draw_text(315, 55, "RULES");
+	draw_text(320, 920, "NEXT");
+
+}
+
+
+if(room == rm_rule2)
+{
+
+	draw_set_font(fnt_2);
+
+
+	draw_set_color(c_white);
+	draw_set_alpha(1);
+	depth = -1000;
+
+
+	draw_text(315, 55, "RULES");
+	draw_text(320, 985, "NEXT");
+
+}
+
+
+if(room == rm_rule3)
+{
+
+	draw_set_font(fnt_2);
+
+
+	draw_set_color(c_white);
+	draw_set_alpha(1);
+	depth = -1000;
+
+
+	draw_text(315, 55, "RULES");
+	draw_text(320, 920, "NEXT");
+
+}
+
+
+if(room == rm_rule4)
+{
+
+	draw_set_font(fnt_2);
+
+
+	draw_set_color(c_white);
+	draw_set_alpha(1);
+	depth = -1000;
+
+
+	draw_text(315, 55, "RULES");
+	draw_text(315, 920, "START");
 
 }
 

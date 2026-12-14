@@ -6,6 +6,15 @@ switch(global.state)
         //if the card is in the player's hand and is face up
         if(in_player_hand && face_up)
         {
+			
+			 if(position_meeting(mouse_x, mouse_y, id))
+			 {
+				target_y = obj_manager.hand_y_player - 15;
+			 }else
+			 {
+				target_y = obj_manager.hand_y_player;
+			 }
+			 
             //if the mouse is over the card and press the left button
             if(position_meeting(mouse_x, mouse_y, id)
             && mouse_check_button_pressed(mb_left)

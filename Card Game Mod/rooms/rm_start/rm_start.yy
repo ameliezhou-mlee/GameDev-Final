@@ -21,8 +21,8 @@
   ],
   "name":"rm_start",
   "parent":{
-    "name":"Card Game Mod",
-    "path":"Card Game Mod.yyp",
+    "name":"Rooms",
+    "path":"folders/Rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

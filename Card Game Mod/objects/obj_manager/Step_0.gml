@@ -190,7 +190,7 @@ switch (global.state)
 	            //roll the dice
 	            player_dice_frame = irandom(5);
 	            player_dice_rolled = true;
-				audio_play_sound(sd_dice, 1, false);
+				audio_play_sound(sd_dice, 1, false, 2);
 
 	            //find which column the dice selected
 	            var _column = 0;
